@@ -168,6 +168,12 @@ const domainLanguage: DomainLanguage = #{
       icon: "/iconify/mdi/tag-multiple.svg",
     },
   ],
-  triggers: #[],
+  triggers: #[
+    #{
+      id: "d7c0371c-cee8-4c42-ad97-09a91d10f883",
+      name: "TimeTrigger",
+      icon: "/iconify/mdi/clock-outline.svg",
+    },
+  ],
   datastores: #[],
 };
