@@ -23,5 +23,6 @@ This architecture describes products, orders, invoices, payments, inventory, and
 - `domain-stories/` — domain stories.
 - `event-model/` — policies and system event-model assignments.
 - `api-contracts/` — command and event contracts.
+- `technology-catalogs/` — technology catalogs and their technology definitions.
 - `m1spec/` — M1Spec's schema and markers.
 - `c4/` — C4 architecture specification.
