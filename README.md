@@ -17,6 +17,8 @@ This architecture describes products, orders, invoices, payments, inventory, and
 
 ## Architecture (C4)
 
+The architecture runs in an **AWS Region and Outposts rack** zone. Its platforms include Amazon Virtual Private Cloud, Amazon Elastic Kubernetes Service, Amazon Elastic Container Registry, Amazon Simple Storage Service, AWS Identity and Access Management, Amazon CloudWatch, AWS Outposts, and Amazon EC2. OrderManagementService, FulfillmentService, PaymentService, and InventoryService run on Amazon EC2 in the Outposts rack.
+
 ## Repository layout
 
 - `domain-languages/` — domain language definitions.

@@ -1,0 +1,231 @@
+// The project's C4 architecture, and its software platforms. The element kinds are c4/specification.c4's.
+model {
+  zone_6ace4936-108d-4e91-b0ed-170fafce9d3c = zone 'AWS Region and Outposts rack' {
+    metadata {
+      id '6ace4936-108d-4e91-b0ed-170fafce9d3c'
+      platform 'aws'
+    }
+    technology_94b2fe16-deba-4a5c-a599-9475522dbaef = platform 'Amazon Virtual Private Cloud' {
+      metadata {
+        id '6ace4936-108d-4e91-b0ed-170fafce9d3c.technology-94b2fe16-deba-4a5c-a599-9475522dbaef'
+        ref '1ed502ec-9d79-4a35-9dec-65aa220b233b/94b2fe16-deba-4a5c-a599-9475522dbaef'
+      }
+    }
+    technology_1318098a-8843-484c-91df-baf3b2f86325 = platform 'Amazon Elastic Kubernetes Service' {
+      metadata {
+        id '6ace4936-108d-4e91-b0ed-170fafce9d3c.technology-1318098a-8843-484c-91df-baf3b2f86325'
+        resourceGroup '5d84da9f-4d7c-4048-a3c0-c1336abbfa71'
+        ref '1ed502ec-9d79-4a35-9dec-65aa220b233b/1318098a-8843-484c-91df-baf3b2f86325'
+      }
+    }
+    technology_7c8cbc0e-192c-4694-9c61-b7984d8eadad = platform 'Amazon Elastic Container Registry' {
+      metadata {
+        id '6ace4936-108d-4e91-b0ed-170fafce9d3c.technology-7c8cbc0e-192c-4694-9c61-b7984d8eadad'
+        resourceGroup '5d84da9f-4d7c-4048-a3c0-c1336abbfa71'
+        ref '1ed502ec-9d79-4a35-9dec-65aa220b233b/7c8cbc0e-192c-4694-9c61-b7984d8eadad'
+      }
+    }
+    technology_84ae8455-bbdc-4818-8a51-c940697596c6 = platform 'Amazon Simple Storage Service' {
+      metadata {
+        id '6ace4936-108d-4e91-b0ed-170fafce9d3c.technology-84ae8455-bbdc-4818-8a51-c940697596c6'
+        resourceGroup '5d84da9f-4d7c-4048-a3c0-c1336abbfa71'
+        ref '1ed502ec-9d79-4a35-9dec-65aa220b233b/84ae8455-bbdc-4818-8a51-c940697596c6'
+      }
+    }
+    technology_f3ea65c1-8978-4039-a5a8-871c5f451ded = platform 'AWS Identity and Access Management' {
+      metadata {
+        id '6ace4936-108d-4e91-b0ed-170fafce9d3c.technology-f3ea65c1-8978-4039-a5a8-871c5f451ded'
+        resourceGroup '5d84da9f-4d7c-4048-a3c0-c1336abbfa71'
+        ref '1ed502ec-9d79-4a35-9dec-65aa220b233b/f3ea65c1-8978-4039-a5a8-871c5f451ded'
+      }
+    }
+    technology_98fabbcc-99e9-4c52-bd98-3aa286947d09 = platform 'Amazon CloudWatch' {
+      metadata {
+        id '6ace4936-108d-4e91-b0ed-170fafce9d3c.technology-98fabbcc-99e9-4c52-bd98-3aa286947d09'
+        resourceGroup '5d84da9f-4d7c-4048-a3c0-c1336abbfa71'
+        ref '1ed502ec-9d79-4a35-9dec-65aa220b233b/98fabbcc-99e9-4c52-bd98-3aa286947d09'
+      }
+    }
+    technology_33b3a57f-cfa8-444d-a350-d6423684e43c = platform 'AWS Outposts' {
+      metadata {
+        id '6ace4936-108d-4e91-b0ed-170fafce9d3c.technology-33b3a57f-cfa8-444d-a350-d6423684e43c'
+        resourceGroup '422f1af3-4981-4740-a4ab-9f13bbd4a1c3'
+        ref '1ed502ec-9d79-4a35-9dec-65aa220b233b/33b3a57f-cfa8-444d-a350-d6423684e43c'
+      }
+      technology_eebf993f-1a7e-4c4a-8fd7-47cd40085aa2 = platform 'Amazon EC2' {
+        metadata {
+          id '6ace4936-108d-4e91-b0ed-170fafce9d3c.technology-eebf993f-1a7e-4c4a-8fd7-47cd40085aa2'
+          ref '1ed502ec-9d79-4a35-9dec-65aa220b233b/eebf993f-1a7e-4c4a-8fd7-47cd40085aa2'
+        }
+        system_b938331f-d389-4bcc-9eb0-db49d6c32942 = system 'OrderManagementService' {
+          metadata {
+            id 'b938331f-d389-4bcc-9eb0-db49d6c32942'
+            owns '[{"entity":"Order","copies":[{"systemId":"84b778d9-6610-4e8f-9f90-00fea5531fe4","flow":"ownerToCopy","sync":"events"}],"idempotencyKey":"The order id plus an event sequence number. FulfillmentService ignores an event it has already applied.","ordering":"Events are keyed by order id with a per-order sequence number, so a cancel can\'t overtake the create.","durability":"Events are written to a transactional outbox in OrderManagementService\'s own store and kept until delivered. The template brings no message broker, so the team must provide a persisted queue.","reconciliation":"A nightly comparison of open orders against fulfillments. Mismatches are re-sent from the outbox.","reason":"OrderManagementService owns the order lifecycle, including cancellation. Fulfillment works from a copy of the order lines.","decidedBy":"agent"}]'
+            source 'domain-language'
+          }
+        }
+        system_84b778d9-6610-4e8f-9f90-00fea5531fe4 = system 'FulfillmentService' {
+          metadata {
+            id '84b778d9-6610-4e8f-9f90-00fea5531fe4'
+            owns '[{"entity":"Fulfillment","copies":[{"systemId":"b938331f-d389-4bcc-9eb0-db49d6c32942","flow":"ownerToCopy","sync":"events"}],"idempotencyKey":"The fulfillment id plus a status version.","ordering":"Status changes per fulfillment carry a version number, and older versions are discarded.","durability":"FulfillmentService\'s outbox, persisted until delivered.","reconciliation":"A daily report of orders whose status disagrees with their fulfillment\'s status. Those are re-synced.","reason":"Shipping and delivery progress is recorded by FulfillmentService. OrderManagementService only shows it as order status.","decidedBy":"agent"}]'
+            source 'domain-language'
+          }
+        }
+        system_ab4e4d67-c85b-41c4-946d-78cc67e38883 = system 'PaymentService' {
+          metadata {
+            id 'ab4e4d67-c85b-41c4-946d-78cc67e38883'
+            owns '[{"entity":"Payment","copies":[{"systemId":"1343d57f-c51f-4e91-8dd9-fc687cc85f4d","flow":"both","sync":"api"},{"systemId":"b938331f-d389-4bcc-9eb0-db49d6c32942","flow":"ownerToCopy","sync":"events"}],"idempotencyKey":"The payment attempt id, sent to the provider as its idempotency key. Refunds carry the refund id.","ordering":"One payment\'s operations are serialized in PaymentService. A capture or refund is rejected unless the payment is in the right state.","durability":"Payment attempts are persisted before the provider is called. Events to OrderManagementService go through an outbox.","reconciliation":"Provider charges, captures and refunds are matched daily against PaymentService\'s records, and differences are corrected or escalated.","reason":"PaymentService owns payments. The provider\'s Charge mirrors them, and the order only shows payment status.","decidedBy":"agent"}]'
+            source 'domain-language'
+          }
+        }
+        system_99a2cdbb-6c1b-4cf0-ae2f-3d6f0ac774b5 = system 'InventoryService' {
+          metadata {
+            id '99a2cdbb-6c1b-4cf0-ae2f-3d6f0ac774b5'
+            owns '[{"entity":"StockReservation","copies":[{"systemId":"b938331f-d389-4bcc-9eb0-db49d6c32942","flow":"ownerToCopy","sync":"api"}],"idempotencyKey":"The reservation\'s reference to the order id, so a repeated reserve or release changes nothing.","ordering":"Changes to one reservation are serialized by reservation id in InventoryService.","durability":"Reservations are committed in InventoryService\'s store before the call returns.","reconciliation":"Reservations whose order is cancelled or closed are released when they expire, and a nightly check compares them against open orders.","reason":"InventoryService owns stock and reservations. OrderManagementService only holds the reservation references for its orders.","decidedBy":"agent"}]'
+            source 'domain-language'
+          }
+        }
+      }
+    }
+    group_422f1af3-4981-4740-a4ab-9f13bbd4a1c3 = resourceGroup 'shop-outpost' {
+      metadata {
+        id '422f1af3-4981-4740-a4ab-9f13bbd4a1c3'
+      }
+    }
+    group_5d84da9f-4d7c-4048-a3c0-c1336abbfa71 = resourceGroup 'shop-platform' {
+      metadata {
+        id '5d84da9f-4d7c-4048-a3c0-c1336abbfa71'
+      }
+    }
+  }
+  template_AmazonEKSOnAWSOutpostsRack = template 'Amazon Elastic Kubernetes Service on AWS Outposts Rack' {
+    metadata {
+      id 'AmazonEKSOnAWSOutpostsRack'
+      packageId 'OpenArch.AmazonEKSOnAWSOutpostsRack'
+      version '1.0.0'
+      commitSha '666bfc14f6510492d95a1d66a3b3de51793a2bd9'
+      appliedAt '2026-12-28T12:39:07.799Z'
+      elements '["6ace4936-108d-4e91-b0ed-170fafce9d3c","6ace4936-108d-4e91-b0ed-170fafce9d3c.technology-94b2fe16-deba-4a5c-a599-9475522dbaef","6ace4936-108d-4e91-b0ed-170fafce9d3c.technology-1318098a-8843-484c-91df-baf3b2f86325","6ace4936-108d-4e91-b0ed-170fafce9d3c.technology-7c8cbc0e-192c-4694-9c61-b7984d8eadad","6ace4936-108d-4e91-b0ed-170fafce9d3c.technology-84ae8455-bbdc-4818-8a51-c940697596c6","6ace4936-108d-4e91-b0ed-170fafce9d3c.technology-f3ea65c1-8978-4039-a5a8-871c5f451ded","6ace4936-108d-4e91-b0ed-170fafce9d3c.technology-98fabbcc-99e9-4c52-bd98-3aa286947d09","6ace4936-108d-4e91-b0ed-170fafce9d3c.technology-33b3a57f-cfa8-444d-a350-d6423684e43c","6ace4936-108d-4e91-b0ed-170fafce9d3c.technology-eebf993f-1a7e-4c4a-8fd7-47cd40085aa2","b938331f-d389-4bcc-9eb0-db49d6c32942","84b778d9-6610-4e8f-9f90-00fea5531fe4","ab4e4d67-c85b-41c4-946d-78cc67e38883","99a2cdbb-6c1b-4cf0-ae2f-3d6f0ac774b5","6ace4936-108d-4e91-b0ed-170fafce9d3c.group-422f1af3-4981-4740-a4ab-9f13bbd4a1c3","6ace4936-108d-4e91-b0ed-170fafce9d3c.group-5d84da9f-4d7c-4048-a3c0-c1336abbfa71"]'
+    }
+  }
+  zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_1318098a-8843-484c-91df-baf3b2f86325 -> zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_94b2fe16-deba-4a5c-a599-9475522dbaef 'Places managed control-plane network interfaces in selected private subnets' {
+    metadata {
+      id '811a5df1-1fd6-4499-89a1-d5478c27c92c'
+      type 'default'
+    }
+  }
+  zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_33b3a57f-cfa8-444d-a350-d6423684e43c -> zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_1318098a-8843-484c-91df-baf3b2f86325 'Connects to the parent Region over the service link' {
+    metadata {
+      id '042332ee-4196-40f3-8071-5a60efa43b05'
+      type 'default'
+    }
+  }
+  zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_1318098a-8843-484c-91df-baf3b2f86325 -> zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_33b3a57f-cfa8-444d-a350-d6423684e43c.technology_eebf993f-1a7e-4c4a-8fd7-47cd40085aa2.system_b938331f-d389-4bcc-9eb0-db49d6c32942 'Manages the self-managed node group' {
+    metadata {
+      id '8b1a1a6a-3525-41a5-90ce-440506492e9f'
+      type 'default'
+    }
+  }
+  zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_1318098a-8843-484c-91df-baf3b2f86325 -> zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_33b3a57f-cfa8-444d-a350-d6423684e43c.technology_eebf993f-1a7e-4c4a-8fd7-47cd40085aa2.system_84b778d9-6610-4e8f-9f90-00fea5531fe4 'Manages the self-managed node group' {
+    metadata {
+      id '92011e84-e0a7-45dd-a183-a5eae86ede5f'
+      type 'default'
+    }
+  }
+  zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_1318098a-8843-484c-91df-baf3b2f86325 -> zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_33b3a57f-cfa8-444d-a350-d6423684e43c.technology_eebf993f-1a7e-4c4a-8fd7-47cd40085aa2.system_ab4e4d67-c85b-41c4-946d-78cc67e38883 'Manages the self-managed node group' {
+    metadata {
+      id '2273beb3-39a0-4667-86bd-375d25df3eb4'
+      type 'default'
+    }
+  }
+  zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_1318098a-8843-484c-91df-baf3b2f86325 -> zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_33b3a57f-cfa8-444d-a350-d6423684e43c.technology_eebf993f-1a7e-4c4a-8fd7-47cd40085aa2.system_99a2cdbb-6c1b-4cf0-ae2f-3d6f0ac774b5 'Manages the self-managed node group' {
+    metadata {
+      id '73b82f2d-240e-4ce6-adbb-0aa021619cfe'
+      type 'default'
+    }
+  }
+  zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_94b2fe16-deba-4a5c-a599-9475522dbaef -> zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_7c8cbc0e-192c-4694-9c61-b7984d8eadad 'Provides private-subnet access through a VPC endpoint' {
+    metadata {
+      id '55b8118d-9250-4605-a05c-98c4118eda6c'
+      type 'default'
+    }
+  }
+  zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_94b2fe16-deba-4a5c-a599-9475522dbaef -> zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_84ae8455-bbdc-4818-8a51-c940697596c6 'Provides private-subnet access through a VPC endpoint' {
+    metadata {
+      id 'f852df6a-0234-43f6-b7a9-0a1bc2bd817f'
+      type 'default'
+    }
+  }
+  zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_f3ea65c1-8978-4039-a5a8-871c5f451ded -> zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_1318098a-8843-484c-91df-baf3b2f86325 'Manages user and role access' {
+    metadata {
+      id '0aaa69e2-a500-4e51-a403-c9e414075d28'
+      type 'default'
+    }
+  }
+  zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_33b3a57f-cfa8-444d-a350-d6423684e43c -> zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_98fabbcc-99e9-4c52-bd98-3aa286947d09 'Supports CloudWatch metrics' {
+    metadata {
+      id '49dba067-0036-449d-b519-21e500073187'
+      type 'default'
+    }
+  }
+  zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_33b3a57f-cfa8-444d-a350-d6423684e43c.technology_eebf993f-1a7e-4c4a-8fd7-47cd40085aa2.system_b938331f-d389-4bcc-9eb0-db49d6c32942 -> zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_33b3a57f-cfa8-444d-a350-d6423684e43c.technology_eebf993f-1a7e-4c4a-8fd7-47cd40085aa2.system_ab4e4d67-c85b-41c4-946d-78cc67e38883 'Requests payment cancellation or refund from' {
+    metadata {
+      id '75083ac0-57b1-44df-a24f-6457dec50afb'
+      type 'default'
+    }
+  }
+  zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_33b3a57f-cfa8-444d-a350-d6423684e43c.technology_eebf993f-1a7e-4c4a-8fd7-47cd40085aa2.system_b938331f-d389-4bcc-9eb0-db49d6c32942 -> zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_33b3a57f-cfa8-444d-a350-d6423684e43c.technology_eebf993f-1a7e-4c4a-8fd7-47cd40085aa2.system_99a2cdbb-6c1b-4cf0-ae2f-3d6f0ac774b5 'Releases stock reservations in' {
+    metadata {
+      id '70e5462c-8ec0-43ce-96e3-61b35b4734dd'
+      type 'default'
+    }
+  }
+  zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_33b3a57f-cfa8-444d-a350-d6423684e43c.technology_eebf993f-1a7e-4c4a-8fd7-47cd40085aa2.system_b938331f-d389-4bcc-9eb0-db49d6c32942 -> zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_7c8cbc0e-192c-4694-9c61-b7984d8eadad 'Pulls container images from' {
+    metadata {
+      id '98ad2d03-1312-4324-989a-52e80a88a395'
+      type 'default'
+    }
+  }
+  zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_33b3a57f-cfa8-444d-a350-d6423684e43c.technology_eebf993f-1a7e-4c4a-8fd7-47cd40085aa2.system_84b778d9-6610-4e8f-9f90-00fea5531fe4 -> zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_7c8cbc0e-192c-4694-9c61-b7984d8eadad 'Pulls container images from' {
+    metadata {
+      id 'a00b4fa8-efd3-4bca-9e75-5c2fef9fd164'
+      type 'default'
+    }
+  }
+  zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_33b3a57f-cfa8-444d-a350-d6423684e43c.technology_eebf993f-1a7e-4c4a-8fd7-47cd40085aa2.system_ab4e4d67-c85b-41c4-946d-78cc67e38883 -> zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_7c8cbc0e-192c-4694-9c61-b7984d8eadad 'Pulls container images from' {
+    metadata {
+      id '6ada9299-45fd-47df-aae2-72fd244fc186'
+      type 'default'
+    }
+  }
+  zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_33b3a57f-cfa8-444d-a350-d6423684e43c.technology_eebf993f-1a7e-4c4a-8fd7-47cd40085aa2.system_99a2cdbb-6c1b-4cf0-ae2f-3d6f0ac774b5 -> zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_7c8cbc0e-192c-4694-9c61-b7984d8eadad 'Pulls container images from' {
+    metadata {
+      id '7c9c21ea-4ed1-45dd-8a2d-0f51d0f34f3d'
+      type 'default'
+    }
+  }
+  zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_33b3a57f-cfa8-444d-a350-d6423684e43c.technology_eebf993f-1a7e-4c4a-8fd7-47cd40085aa2.system_b938331f-d389-4bcc-9eb0-db49d6c32942 -> zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_98fabbcc-99e9-4c52-bd98-3aa286947d09 'Publishes metrics and logs to' {
+    metadata {
+      id '7f951b4a-2399-4a86-8c6a-d3dead40af4f'
+      type 'default'
+    }
+  }
+  zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_33b3a57f-cfa8-444d-a350-d6423684e43c.technology_eebf993f-1a7e-4c4a-8fd7-47cd40085aa2.system_84b778d9-6610-4e8f-9f90-00fea5531fe4 -> zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_98fabbcc-99e9-4c52-bd98-3aa286947d09 'Publishes metrics and logs to' {
+    metadata {
+      id 'aaff73d3-4bdd-4eff-8970-9b5c083af3d5'
+      type 'default'
+    }
+  }
+  zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_33b3a57f-cfa8-444d-a350-d6423684e43c.technology_eebf993f-1a7e-4c4a-8fd7-47cd40085aa2.system_ab4e4d67-c85b-41c4-946d-78cc67e38883 -> zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_98fabbcc-99e9-4c52-bd98-3aa286947d09 'Publishes metrics and logs to' {
+    metadata {
+      id 'e99bb38f-dd37-4b99-bb5d-9b03866b7e72'
+      type 'default'
+    }
+  }
+  zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_33b3a57f-cfa8-444d-a350-d6423684e43c.technology_eebf993f-1a7e-4c4a-8fd7-47cd40085aa2.system_99a2cdbb-6c1b-4cf0-ae2f-3d6f0ac774b5 -> zone_6ace4936-108d-4e91-b0ed-170fafce9d3c.technology_98fabbcc-99e9-4c52-bd98-3aa286947d09 'Publishes metrics and logs to' {
+    metadata {
+      id '8daffb73-770c-4854-8cc5-763ee05daf71'
+      type 'default'
+    }
+  }
+}
