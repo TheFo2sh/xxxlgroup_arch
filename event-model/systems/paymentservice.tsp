@@ -27,6 +27,11 @@ const system: SystemColumns = #{
           id: "81859837-4af9-4862-b1f7-3aabdd55d31a",
           name: "RecordRefund",
         },
+        #{
+          language: "ef54d35d-1a3f-4285-846f-853bd4c251db",
+          id: "a85a0a66-0956-4dbc-b37e-8fcae7f6660c",
+          name: "Get Payment Status for Order",
+        },
       ],
       policies: #[
         #{

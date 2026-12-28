@@ -577,6 +577,19 @@ const domainStory: DomainStory = #{
           itemName: "Customer",
         },
       },
+      #{
+        id: "fdfd9282-ded4-4c7e-aff5-009c543669e0",
+        kind: "command",
+        name: "Get Payment Status for Order",
+        system: "ab4e4d67-c85b-41c4-946d-78cc67e38883",
+        systemName: "PaymentService",
+        item: #{
+          language: "ef54d35d-1a3f-4285-846f-853bd4c251db",
+          languageName: "Payment",
+          item: "a85a0a66-0956-4dbc-b37e-8fcae7f6660c",
+          itemName: "Get Payment Status for Order",
+        },
+      },
     ],
     edges: #[
       #{
@@ -764,6 +777,11 @@ const domainStory: DomainStory = #{
         from: "9824c0eb-3f0a-4cd9-b20b-842534d07cb6",
         to: "0a8e85fe-7b62-4ea0-a23c-344df7559ee2",
         name: "relation",
+      },
+      #{
+        id: "cc323bf9-cea2-458a-b061-8c3e4d661e8e",
+        from: "c21c7649-b672-4cc5-9686-c6f73c87a877",
+        to: "fdfd9282-ded4-4c7e-aff5-009c543669e0",
       },
     ],
   },

@@ -9,19 +9,21 @@ const workObjects: WorkObjectSchema = #{
   languageName: "Payment",
 };
 
+/** A customer's payment for an amount, which may be authorized, captured, canceled, or refunded. */
 @workObject("ae237997-1113-4fd8-89c7-0f1114136289")
 @icon("/iconify/mdi/credit-card-clock-outline.svg")
 model Payment {
-  amount: int64;
+  amount: decimal;
   currency: string;
   status: PaymentStatus;
   orderReference?: string;
   paymentMethod?: PaymentMethod;
   attempts: PaymentAttempt[];
-  capturedAmount: int64;
+  capturedAmount: decimal;
   cancellationReason?: PaymentCancellationReason;
 }
 
+/** The type and optional display name of the method used for a Payment. */
 @workObject("b15cf9e9-7f21-4e79-bb67-cf2ffcfd1993")
 @icon("/iconify/mdi/credit-card-outline.svg")
 model PaymentMethod {
@@ -29,37 +31,39 @@ model PaymentMethod {
   displayName?: string;
 }
 
+/** A recorded attempt to process a stated amount of a Payment. */
 @workObject("09fe9f5c-2b0a-4341-8001-8c7e0a9679da")
 @icon("/iconify/mdi/swap-horizontal-circle-outline.svg")
 model PaymentAttempt {
   paymentId: string;
-  amount: int64;
+  amount: decimal;
   currency: string;
   paymentMethod?: PaymentMethodType;
   status: PaymentAttemptStatus;
   attemptedAt: utcDateTime;
 }
 
+/** A requested or recorded return of a stated amount from a Payment. */
 @workObject("faff01fc-36df-4686-b3a2-0178197c1649")
 @icon("/iconify/mdi/cash-refund.svg")
 model Refund {
   paymentId: string;
-  amount: int64;
+  amount: decimal;
   currency: string;
   status: RefundStatus;
   reason?: RefundReason;
 }
 
-/** The provider's own record of an authorization on a payment method - what it authorizes, captures, refunds and voids. */
+/** The provider's record of an authorization on a payment method, including its captures, refunds, and voids. */
 @workObject("94a987cf-1edc-4570-bd49-0f924f4a3672")
 @icon("/iconify/mdi/bank-outline.svg")
 model Charge {
   paymentId: string;
   providerReference: string;
-  amount: int64;
+  amount: decimal;
   currency: string;
-  capturedAmount: int64;
-  refundedAmount: int64;
+  capturedAmount: decimal;
+  refundedAmount: decimal;
   status: ChargeStatus;
 }
 

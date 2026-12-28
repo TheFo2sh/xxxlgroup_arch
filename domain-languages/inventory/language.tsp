@@ -14,11 +14,13 @@ const domainLanguage: DomainLanguage = #{
     #{
       id: "a4406fb5-9aee-49d1-a3c4-d9bd8d10e987",
       name: "InventoryStock",
+      description: "The stock quantities for a product variant at a location.",
       icon: "/iconify/mdi/package-variant.svg",
     },
     #{
       id: "48d7d33b-189d-4856-ae63-de6df67a1fc8",
       name: "StockReservation",
+      description: "A quantity of a product variant at a location held for a referenced purpose and later released, consumed, or expired.",
       icon: "/iconify/mdi/package-variant-closed-check.svg",
     },
   ],

@@ -14,11 +14,13 @@ const domainLanguage: DomainLanguage = #{
     #{
       id: "8bada9b5-2643-40b9-b887-56059b777614",
       name: "Fulfillment",
+      description: "The preparation and delivery of the lines from an order, which can be canceled, shipped, and marked delivered.",
       icon: "/iconify/mdi/truck-delivery-outline.svg",
     },
     #{
       id: "4cde87dc-238e-4df6-9d69-5f214849dc28",
       name: "FulfillmentLine",
+      description: "A quantity from an OrderLine included in a Fulfillment.",
       icon: "/iconify/mdi/package-variant-closed.svg",
     },
   ],
