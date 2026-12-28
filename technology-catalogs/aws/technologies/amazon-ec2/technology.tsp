@@ -12,6 +12,7 @@ const technology: Technology = #{
   description: "description.md",
   vendor: "Amazon Web Services",
   url: "https://aws.amazon.com/ec2/",
+  icon: "https://registry.terraform.io/images/providers/aws.png",
   classification: #{
     types: #[
       "computePlatform",
